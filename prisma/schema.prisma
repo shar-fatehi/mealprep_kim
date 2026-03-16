@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SharedList {
+  id          String   @id @default(cuid())
+  shareId     String   @unique
+  mealPlan    String   // JSON
+  groceryList String   // JSON
+  preferences String   // JSON
+  createdAt   DateTime @default(now())
+}
